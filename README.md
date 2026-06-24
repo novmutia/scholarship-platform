@@ -1,59 +1,311 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎓 ScholAR — Sistem Pendukung Keputusan Rekomendasi Beasiswa
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> DSS berbasis metode **TOPSIS** (Technique for Order of Preference by Similarity to Ideal Solution)  
+> Dibangun dengan **Laravel 11** · **PHP 8.2** · **MySQL/SQLite**
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 📋 Tentang Aplikasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**ScholAR** adalah aplikasi web Sistem Pendukung Keputusan (DSS) yang dirancang untuk membantu pihak akademik dalam menentukan mahasiswa paling layak menerima beasiswa secara objektif dan transparan. Sistem ini mengimplementasikan metode TOPSIS dengan 7 langkah perhitungan yang ditampilkan secara detail dan interaktif.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Mata Kuliah:** Sistem Pendukung Keputusan  
+**Universitas:** Universitas Islam Sultan Agung (UNISSULA)  
+**Program Studi:** Teknik Informatika  
+**Semester/Tahun:** Genap / 2023–2024
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## ✨ Fitur Utama
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Manajemen Data
 
-## Laravel Sponsors
+- **Data Mahasiswa** — CRUD lengkap dengan dropdown Fakultas → Prodi bertingkat, deteksi angkatan otomatis dari NIM, live preview kartu mahasiswa
+- **Kriteria & Bobot** — Pengelolaan kriteria penilaian (benefit/cost) dengan validasi total bobot = 100%
+- **Input Penilaian** — Form nilai per mahasiswa per kriteria, dilengkapi filter status (Semua / Sudah Terisi / Belum Terisi)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Kalkulasi TOPSIS
 
-### Premium Partners
+Sistem mengimplementasikan **7 langkah TOPSIS** secara penuh:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Step | Proses                                     |
+| ---- | ------------------------------------------ |
+| ①    | Membangun Matriks Keputusan (X)            |
+| ②    | Normalisasi Matriks (R) — metode Euclidean |
+| ③    | Matriks Terbobot (V) = bobot × normalisasi |
+| ④    | Solusi Ideal Positif (A⁺) dan Negatif (A⁻) |
+| ⑤    | Menghitung Jarak D⁺ dan D⁻                 |
+| ⑥    | Nilai Preferensi Vᵢ = D⁻ / (D⁺ + D⁻)       |
+| ⑦    | Ranking Final & Rekomendasi                |
 
-## Contributing
+### Tampilan & UX
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Dashboard dengan statistik ringkasan dan ranking real-time
+- Halaman hasil TOPSIS interaktif dengan navigasi per langkah
+- Visualisasi nilai preferensi (Vi) dengan progress bar berwarna
+- Avatar inisial otomatis untuk setiap mahasiswa
+- Search dan filter real-time tanpa reload halaman
+- Desain responsif dengan palet Deep Navy + Gold
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🗂️ Struktur Kriteria Default
 
-## Security Vulnerabilities
+| Kode | Kriteria                        | Bobot | Jenis     |
+| ---- | ------------------------------- | ----- | --------- |
+| C1   | IPK (Indeks Prestasi Kumulatif) | 35%   | Benefit ↑ |
+| C2   | Penghasilan Orang Tua per Bulan | 30%   | Cost ↓    |
+| C3   | Jumlah Tanggungan Keluarga      | 15%   | Benefit ↑ |
+| C4   | Prestasi / Kejuaraan Lomba      | 10%   | Benefit ↑ |
+| C5   | Keaktifan Organisasi            | 10%   | Benefit ↑ |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+> Total bobot = 100%. Kriteria dan bobot dapat diubah melalui menu **Kriteria & Bobot**.
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 🛠️ Teknologi
+
+| Komponen          | Teknologi                               |
+| ----------------- | --------------------------------------- |
+| Backend Framework | Laravel 11 (PHP 8.2)                    |
+| Database          | MySQL / SQLite                          |
+| Frontend          | Blade Templates + Custom CSS            |
+| Arsitektur        | MVC + Service Layer (`TopsisService`)   |
+| Font              | Inter + Playfair Display (Google Fonts) |
+
+---
+
+## 📁 Struktur Direktori
+
+```
+scholar/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── DashboardController.php     # Dashboard & trigger kalkulasi
+│   │   ├── MahasiswaController.php     # CRUD mahasiswa
+│   │   ├── KriteriaController.php      # CRUD kriteria & bobot
+│   │   ├── PenilaianController.php     # Input nilai per mahasiswa
+│   │   └── HasilController.php         # Tampilan hasil TOPSIS
+│   ├── Models/
+│   │   ├── Mahasiswa.php
+│   │   ├── Kriteria.php
+│   │   ├── Penilaian.php
+│   │   └── HasilTopsis.php
+│   └── Services/
+│       └── TopsisService.php           # Logika inti TOPSIS (7 langkah)
+├── database/
+│   ├── migrations/                     # 4 tabel: mahasiswas, kriterias, penilaians, hasil_topsis
+│   └── seeders/
+│       └── DatabaseSeeder.php          # 8 mahasiswa + 5 kriteria sample
+├── public/
+│   └── css/
+│       └── scholar.css                 # Custom design system
+├── resources/views/
+│   ├── layouts/app.blade.php           # Layout utama + sidebar
+│   ├── dashboard.blade.php
+│   ├── mahasiswa/                      # index.blade.php, form.blade.php
+│   ├── kriteria/                       # index.blade.php, form.blade.php
+│   ├── penilaian/                      # index.blade.php, edit.blade.php
+│   └── hasil/                          # index.blade.php (step-by-step TOPSIS)
+└── routes/
+    └── web.php
+```
+
+---
+
+## ⚙️ Instalasi & Menjalankan Aplikasi
+
+### Persyaratan Sistem
+
+- PHP >= 8.2
+- Composer
+- MySQL atau SQLite
+- Browser modern (Chrome, Firefox, Edge)
+
+### Langkah Instalasi
+
+**1. Clone atau extract project**
+
+```bash
+# Jika menggunakan Git
+git clone <repository-url> scholar
+cd scholar
+
+# Atau extract ZIP, lalu masuk ke direktori project
+cd scholar
+```
+
+**2. Install dependensi PHP**
+
+```bash
+composer install
+```
+
+**3. Konfigurasi environment**
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+**4. Konfigurasi database di `.env`**
+
+Pilih salah satu:
+
+```env
+# Opsi A — MySQL
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=scholar_dss
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Opsi B — SQLite (lebih mudah untuk development)
+DB_CONNECTION=sqlite
+# Hapus atau komentari baris DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+```
+
+Jika menggunakan SQLite:
+
+```bash
+touch database/database.sqlite
+```
+
+**5. Jalankan migrasi dan seeder**
+
+```bash
+php artisan migrate --seed
+```
+
+> Perintah ini akan membuat semua tabel dan mengisi data sample 8 mahasiswa + 5 kriteria sesuai dokumentasi.
+
+**6. Jalankan server development**
+
+```bash
+php artisan serve
+```
+
+**7. Buka browser**
+
+```
+http://localhost:8000
+```
+
+---
+
+## 🚀 Cara Penggunaan
+
+### Alur Kerja Normal
+
+```
+1. Dashboard          → Lihat ringkasan & tombol "Hitung TOPSIS"
+2. Kriteria & Bobot   → Pastikan total bobot = 100%
+3. Data Mahasiswa     → Tambah/kelola calon penerima beasiswa
+4. Input Penilaian    → Isi nilai setiap mahasiswa per kriteria
+                        (gunakan filter "Belum Terisi" untuk cek kelengkapan)
+5. Hasil & Ranking    → Lihat hasil TOPSIS step-by-step & rekomendasi final
+```
+
+### Menu Navigasi
+
+| Menu                 | Fungsi                                                          |
+| -------------------- | --------------------------------------------------------------- |
+| **Dashboard**        | Statistik ringkasan + ranking cepat + tombol hitung TOPSIS      |
+| **Data Mahasiswa**   | CRUD mahasiswa dengan search, filter prodi, filter status nilai |
+| **Kriteria & Bobot** | Kelola kriteria penilaian, jenis (benefit/cost), dan bobot      |
+| **Input Penilaian**  | Isi nilai per mahasiswa, filter sudah/belum terisi              |
+| **Hasil & Ranking**  | Tampilan 7 langkah TOPSIS interaktif + rekomendasi final        |
+
+---
+
+## 🗄️ Skema Database
+
+```
+mahasiswas
+├── id, nim, nama, jenis_kelamin
+├── fakultas, prodi, semester
+├── email, no_hp
+└── timestamps
+
+kriterias
+├── id, kode, nama
+├── bobot (decimal), jenis (benefit|cost)
+├── satuan, keterangan
+└── timestamps
+
+penilaians
+├── id
+├── mahasiswa_id (FK → mahasiswas)
+├── kriteria_id  (FK → kriterias)
+├── nilai (decimal)
+└── timestamps
+
+hasil_topsis
+├── id
+├── mahasiswa_id (FK → mahasiswas, unique)
+├── nilai_preferensi, ranking
+├── direkomendasikan (boolean)
+├── d_plus, d_minus
+└── timestamps
+```
+
+---
+
+## 🔢 Rumus TOPSIS
+
+```
+Normalisasi:      r_ij = x_ij / √(Σ x_kj²)
+Matriks Terbobot: v_ij = w_j × r_ij
+Solusi Ideal+:    A⁺_j = max(v_ij) jika benefit, min(v_ij) jika cost
+Solusi Ideal-:    A⁻_j = min(v_ij) jika benefit, max(v_ij) jika cost
+Jarak ke A⁺:      D⁺_i = √Σ(v_ij - A⁺_j)²
+Jarak ke A⁻:      D⁻_i = √Σ(v_ij - A⁻_j)²
+Nilai Preferensi: V_i  = D⁻_i / (D⁺_i + D⁻_i)   → range [0, 1]
+```
+
+> Mahasiswa dengan **V_i tertinggi** adalah yang paling direkomendasikan.
+
+---
+
+## 👥 Data Sample (Seeder)
+
+| NIM     | Nama            | Prodi            | C1 IPK | C2 Penghasilan | C3 Tanggungan | C4 Prestasi | C5 Organisasi |
+| ------- | --------------- | ---------------- | ------ | -------------- | ------------- | ----------- | ------------- |
+| 2100001 | Ahmad Fauzi     | T. Informatika   | 3.80   | 2.5 jt         | 4             | 3           | 4             |
+| 2100002 | Budi Santoso    | Sistem Informasi | 3.20   | 1.8 jt         | 5             | 1           | 3             |
+| 2100003 | Citra Lestari   | T. Informatika   | 3.65   | 3.0 jt         | 2             | 5           | 5             |
+| 2100004 | Dewi Rahayu     | Manajemen        | 2.90   | 1.2 jt         | 6             | 0           | 2             |
+| 2100005 | Eko Prabowo     | Akuntansi        | 3.50   | 2.0 jt         | 3             | 2           | 4             |
+| 2100006 | Fitri Handayani | Sistem Informasi | 3.75   | 4.0 jt         | 1             | 4           | 5             |
+| 2100007 | Galih Pratama   | T. Sipil         | 3.10   | 1.5 jt         | 5             | 1           | 3             |
+| 2100008 | Hana Permata    | T. Informatika   | 3.45   | 2.2 jt         | 4             | 2           | 3             |
+
+**Hasil ranking seeder (berdasarkan dokumen):**
+
+1. 🥇 Ahmad Fauzi — Vi = 0.7257
+2. 🥈 Citra Lestari — Vi = 0.5544
+3. 🥉 Fitri Handayani — Vi = 0.4242
+
+---
+
+## 📝 Catatan Pengembangan
+
+- **TopsisService** dapat di-inject ke controller lain jika diperlukan — sudah menggunakan Laravel dependency injection
+- Nilai `direkomendasikan` otomatis di-set untuk **3 ranking teratas** — dapat diubah di `TopsisService.php` baris `$ranking <= 3`
+- Hasil TOPSIS di-recalculate setiap kali halaman Hasil & Ranking dibuka, sehingga selalu up-to-date dengan data terbaru
+
+---
+
+## 🔭 Saran Pengembangan Lanjutan
+
+1. Autentikasi pengguna (login admin vs viewer)
+2. Validasi otomatis: blokir kalkulasi jika total bobot ≠ 100% atau ada mahasiswa belum dinilai
+3. Export hasil ranking ke PDF / Excel
+4. Perbandingan metode DSS (TOPSIS vs SAW vs WP)
+5. Integrasi dengan sistem informasi akademik kampus (ambil IPK otomatis)
+6. Notifikasi email otomatis ke mahasiswa yang direkomendasikan
+
+---
+
+_ScholAR v1.0 · Tugas UAS Sistem Pendukung Keputusan · UNISSULA 2024_
